@@ -1,0 +1,11 @@
+### The Difference Between the Internet and the World Wide Web
+
+The Internet and the World Wide Web are closely related, but they are not the same thing. The Internet is a global network of connected computers and devices that communicate with each other using standardized communication protocols such as TCP/IP. It provides the infrastructure that allows different services to work and exchange data across the world.
+
+The World Wide Web, commonly called the Web, is one of the services that runs on the Internet. It consists of websites and web pages that users access through web browsers. The Web mainly uses technologies such as HTTP, HTTPS, HTML, CSS, and JavaScript to deliver and display information.
+
+In simple terms, the Internet is the infrastructure, while the Web is a service built on top of that infrastructure. For example, sending an email, making a video call, transferring files, and using online games can all use the Internet without necessarily using the World Wide Web. On the other hand, when a user opens a website such as a news website through a browser, they are using the Web through the Internet.
+
+The Internet existed before the World Wide Web. The Web was introduced by Tim Berners-Lee in 1989 and became publicly available in the early 1990s. Therefore, the Web is only one part of the much larger Internet.
+
+Understanding this difference is important because it shows that the Internet is the underlying network, while the Web is an application and information-sharing system that operates on it.

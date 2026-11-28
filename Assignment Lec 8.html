@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Gradebook</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input,
+        select,
+        button {
+            padding: 10px;
+        }
+
+        input,
+        select {
+            flex: 1;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+
+        .add-btn {
+            background: #2563eb;
+            color: white;
+        }
+
+        .student {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 6px;
+        }
+
+        .delete-btn {
+            background: #dc2626;
+            color: white;
+        }
+
+        .stats {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .stat {
+            flex: 1;
+            background: #f1f5f9;
+            padding: 15px;
+            text-align: center;
+            border-radius: 6px;
+        }
+
+        .stat p {
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: #e5e7eb;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Mini Gradebook</h1>
+
+    <form id="studentForm">
+        <input type="text" id="name" placeholder="Student Name" required>
+
+        <input type="number" id="grade" placeholder="Grade" min="0" max="100" required>
+
+        <select id="subject" required>
+            <option value="">Select Subject</option>
+            <option value="JavaScript">JavaScript</option>
+            <option value="HTML">HTML</option>
+            <option value="CSS">CSS</option>
+            <option value="Data Structures">Data Structures</option>
+        </select>
+
+        <button type="submit" class="add-btn">Add Student</button>
+    </form>
+
+    <div class="stats">
+        <div class="stat">
+            <h3>Average Grade</h3>
+            <p id="average">0</p>
+        </div>
+
+        <div class="stat">
+            <h3>Passing Students</h3>
+            <p id="passing">0</p>
+        </div>
+    </div>
+
+    <div class="filters">
+        <button class="filter-btn" data-subject="All">All</button>
+        <button class="filter-btn" data-subject="JavaScript">JavaScript</button>
+        <button class="filter-btn" data-subject="HTML">HTML</button>
+        <button class="filter-btn" data-subject="CSS">CSS</button>
+        <button class="filter-btn" data-subject="Data Structures">Data Structures</button>
+        <button class="filter-btn" id="sortBtn">Sort by Grade</button>
+    </div>
+
+    <div id="studentList"></div>
+
+</div>
+
+<script>
+let students = JSON.parse(localStorage.getItem("students")) || [
+    { name: "Ahmed", grade: 85, subject: "JavaScript" },
+    { name: "Mohamed", grade: 55, subject: "HTML" },
+    { name: "Youssef", grade: 72, subject: "CSS" }
+];
+
+let currentFilter = "All";
+
+const form = document.getElementById("studentForm");
+const studentList = document.getElementById("studentList");
+const average = document.getElementById("average");
+const passing = document.getElementById("passing");
+
+form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    const student = {
+        name: document.getElementById("name").value,
+        grade: Number(document.getElementById("grade").value),
+        subject: document.getElementById("subject").value
+    };
+
+    students.push(student);
+
+    localStorage.setItem("students", JSON.stringify(students));
+
+    form.reset();
+    render();
+});
+
+function render() {
+    studentList.innerHTML = "";
+
+    let displayedStudents = students;
+
+    if (currentFilter !== "All") {
+        displayedStudents = students.filter(function (student) {
+            return student.subject === currentFilter;
+        });
+    }
+
+    displayedStudents.forEach(function (student) {
+        const div = document.createElement("div");
+        div.className = "student";
+
+        const info = document.createElement("div");
+
+        const name = document.createElement("strong");
+        name.textContent = student.name;
+
+        const grade = document.createElement("div");
+        grade.textContent = "Grade: " + student.grade;
+
+        const subject = document.createElement("div");
+        subject.textContent = "Subject: " + student.subject;
+
+        info.appendChild(name);
+        info.appendChild(grade);
+        info.appendChild(subject);
+
+        const deleteBtn = document.createElement("button");
+        deleteBtn.textContent = "Delete";
+        deleteBtn.className = "delete-btn";
+
+        deleteBtn.addEventListener("click", function () {
+            const index = students.indexOf(student);
+            students.splice(index, 1);
+
+            localStorage.setItem("students", JSON.stringify(students));
+
+            render();
+        });
+
+        div.appendChild(info);
+        div.appendChild(deleteBtn);
+
+        studentList.appendChild(div);
+    });
+
+    updateStats();
+}
+
+function updateStats() {
+    let total = 0;
+    let passingCount = 0;
+
+    students.forEach(function (student) {
+        total += student.grade;
+
+        if (student.grade >= 60) {
+            passingCount++;
+        }
+    });
+
+    let avg = 0;
+
+    if (students.length > 0) {
+        avg = total / students.length;
+    }
+
+    average.textContent = avg.toFixed(2);
+    passing.textContent = passingCount;
+}
+
+document.querySelectorAll(".filter-btn").forEach(function (button) {
+    button.addEventListener("click", function () {
+        currentFilter = button.dataset.subject;
+        render();
+    });
+});
+
+document.getElementById("sortBtn").addEventListener("click", function () {
+    students = students.toSorted(function (a, b) {
+        return b.grade - a.grade;
+    });
+
+    localStorage.setItem("students", JSON.stringify(students));
+
+    render();
+});
+
+render();
+</script>
+
+</body>
+</html>
