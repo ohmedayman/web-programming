@@ -1,0 +1,22 @@
+[
+  {
+    "id": 1,
+    "name": "HTML",
+    "hours": 3
+  },
+  {
+    "id": 2,
+    "name": "CSS",
+    "hours": 3
+  },
+  {
+    "id": 3,
+    "name": "JavaScript",
+    "hours": 4
+  },
+  {
+    "id": 4,
+    "name": "Data Structures",
+    "hours": 3
+  }
+]

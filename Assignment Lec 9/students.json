@@ -1,0 +1,26 @@
+[
+  {
+    "id": 1,
+    "name": "Ahmed Ayman",
+    "email": "ahmed@example.com",
+    "grade": 95
+  },
+  {
+    "id": 2,
+    "name": "Yousef Mahmoud",
+    "email": "yousef@example.com",
+    "grade": 88
+  },
+  {
+    "id": 3,
+    "name": "Yassen Mohamed",
+    "email": "yassen@example.com",
+    "grade": 91
+  },
+  {
+    "id": 4,
+    "name": "Shahd Ayman",
+    "email": "shahd@example.com",
+    "grade": 97
+  }
+]

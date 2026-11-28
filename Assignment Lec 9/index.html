@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gradebook Online</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>📚 Gradebook Online</h1>
+
+    <section class="card">
+      <h2>Students</h2>
+      <p id="loading" class="loading">Loading students...</p>
+      <p id="error" class="error"></p>
+      <div id="studentsList"></div>
+    </section>
+
+    <section class="card">
+      <h2>Add Student</h2>
+
+      <form id="studentForm">
+        <div class="form-grid">
+          <input id="name" type="text" placeholder="Student name" required>
+          <input id="email" type="email" placeholder="Email" required>
+          <input id="grade" type="number" min="0" max="100" placeholder="Grade" required>
+        </div>
+
+        <button id="addBtn" type="submit">Add Student</button>
+      </form>
+
+      <p id="postStatus"></p>
+    </section>
+
+    <section class="card">
+      <h2>Weather</h2>
+
+      <div class="weather-search">
+        <input id="cityInput" type="text" placeholder="Enter city e.g. Cairo">
+        <button id="weatherBtn" type="button">Get Weather</button>
+      </div>
+
+      <div id="weatherResult"></div>
+    </section>
+
+    <section class="card">
+      <h2>Bonus Demo</h2>
+      <button id="thenBtn">Load Students with .then()</button>
+      <button id="asyncBtn">Load Students with async/await</button>
+      <p id="bonusResult"></p>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
